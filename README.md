@@ -8,6 +8,14 @@ all rendered locally with zero telemetry.
 Clean-room implementation, written from scratch. Not affiliated with any other extension of
 the same name.
 
+## Screenshots
+
+<table>
+<tr><td align="center" width="50%"><img src="docs/screenshots/panel.png" alt="Live panel beside the editor" width="480"><br><sub><b>Live panel beside the editor</b></sub></td><td align="center" width="50%"><img src="docs/screenshots/sidebar.png" alt="Activity bar sidebar" width="480"><br><sub><b>Activity bar sidebar</b></sub></td></tr>
+<tr><td align="center" width="50%"><img src="docs/screenshots/tokyo-neon.png" alt="Tokyo Night on Neon" width="480"><br><sub><b>Tokyo Night on Neon</b></sub></td><td align="center" width="50%"><img src="docs/screenshots/dracula-grape.png" alt="Dracula on Grape, Windows chrome" width="480"><br><sub><b>Dracula on Grape, Windows chrome</b></sub></td></tr>
+<tr><td align="center" width="50%"><img src="docs/screenshots/onelight-flamingo.png" alt="One Light on Flamingo" width="480"><br><sub><b>One Light on Flamingo</b></sub></td><td align="center" width="50%"><img src="docs/screenshots/catppuccin-ocean.png" alt="Focus mode on Catppuccin Mocha" width="480"><br><sub><b>Focus mode on Catppuccin Mocha</b></sub></td></tr>
+</table>
+
 ## Use it
 
 ### VS Code

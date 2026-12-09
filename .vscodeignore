@@ -10,3 +10,8 @@ tsconfig.json
 .gitignore
 CLA.md
 codeframed-harness.png
+CLAUDE.md
+.claude/**
+.serena/**
+*.vsix
+docs/**
