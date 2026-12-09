@@ -1,0 +1,12 @@
+src/**
+rider/**
+node_modules/**
+.vite/**
+index.html
+sidebar.html
+vite.config.mjs
+esbuild.mjs
+tsconfig.json
+.gitignore
+CLA.md
+codeframed-harness.png

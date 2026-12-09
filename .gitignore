@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.vsix
+.vite/
+rider/.gradle/
+rider/build/
+rider/.idea/
+*.iml
+
+# local tooling, not shipped
+.claude/
+.serena/
+CLAUDE.md
+rider/.intellijPlatform/

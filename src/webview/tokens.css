@@ -1,0 +1,68 @@
+/*
+ * Code Framed UI Design Tokens
+ * Bridges VS Code (--vscode-*), JetBrains Rider (--jb-*), and standalone defaults.
+ */
+:root {
+  /* Surface & text */
+  --cf-bg: var(--vscode-editor-background, var(--jb-editor-background, #1e1f22));
+  --cf-surface: var(--vscode-sideBar-background, var(--jb-surface-background, #26282e));
+  --cf-fg: var(--vscode-foreground, var(--jb-foreground, #dfe1e5));
+  --cf-fg-muted: var(--vscode-descriptionForeground, var(--jb-muted-foreground, #9da0a8));
+  --cf-border: var(--vscode-panel-border, var(--jb-border-color, #393b40));
+
+  /* Interactive controls */
+  --cf-accent: var(--vscode-focusBorder, var(--jb-accent-color, #3574f0));
+  --cf-btn: var(--vscode-button-background, var(--jb-button-background, #3574f0));
+  --cf-btn-hover: var(--vscode-button-hoverBackground, var(--jb-button-hover-background, #4682f5));
+  --cf-btn-fg: var(--vscode-button-foreground, var(--jb-button-foreground, #ffffff));
+  --cf-btn2: var(--vscode-button-secondaryBackground, var(--jb-secondary-button-background, #393b40));
+  --cf-btn2-hover: var(--vscode-button-secondaryHoverBackground, var(--jb-secondary-button-hover-background, #43454a));
+  --cf-btn2-fg: var(--vscode-button-secondaryForeground, var(--jb-secondary-button-foreground, #dfe1e5));
+  --cf-input-bg: var(--vscode-input-background, var(--jb-input-background, #2b2d30));
+  --cf-input-fg: var(--vscode-input-foreground, var(--jb-input-foreground, #dfe1e5));
+  --cf-input-border: var(--vscode-input-border, var(--jb-input-border, #43454a));
+
+  /* Semantic feedback */
+  --cf-link: var(--vscode-textLink-foreground, var(--jb-link-foreground, #548af7));
+  --cf-warning: var(--vscode-charts-yellow, var(--jb-warning-foreground, #e0a82e));
+  --cf-error-bg: var(--vscode-statusBarItem-errorBackground, var(--jb-error-background, #7a2626));
+  --cf-error-fg: var(--vscode-statusBarItem-errorForeground, var(--jb-error-foreground, #ffffff));
+
+  /* Typography */
+  --cf-font-sans: var(--vscode-font-family, var(--jb-font-family, system-ui, -apple-system, "Segoe UI", sans-serif));
+  --cf-font-mono: var(--vscode-editor-font-family, var(--jb-mono-font-family, ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace));
+  --cf-text-xs: 11px;
+  --cf-text-sm: 12px;
+  --cf-text-base: 13px;
+  --cf-weight-regular: 400;
+  --cf-weight-medium: 500;
+  --cf-weight-semibold: 600;
+  --cf-leading-tight: 1.3;
+  --cf-leading-normal: 1.45;
+  --cf-leading-code: 1.5;
+
+  /* Spacing scale (4px base) */
+  --cf-space-1: 4px;
+  --cf-space-2: 8px;
+  --cf-space-3: 12px;
+  --cf-space-4: 16px;
+  --cf-space-5: 20px;
+  --cf-space-6: 24px;
+  --cf-space-7: 28px;
+
+  /* Radii */
+  --cf-radius-sm: 3px;
+  --cf-radius-md: 5px;
+  --cf-radius-lg: 8px;
+
+  /* Layout & elevation */
+  --cf-sidebar-w: 304px;
+  --cf-focus-ring: 0 0 0 2px var(--cf-accent);
+  --cf-shadow-float: 0 6px 20px rgba(0, 0, 0, 0.35);
+
+  /* Motion & layering */
+  --cf-transition-fast: 120ms ease;
+  --cf-z-sticky: 5;
+  --cf-z-toast: 20;
+  --cf-z-progress: 25;
+}

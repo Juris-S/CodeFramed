@@ -1,0 +1,198 @@
+{
+  "name": "codeframed",
+  "displayName": "Code Framed",
+  "description": "Turn selected code into framed PNG, SVG and animated GIF images with themes, gradients and window chrome. Free, open source, fully offline.",
+  "version": "0.1.0",
+  "publisher": "paradigm-shifters",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Juris-S/CodeFramed.git"
+  },
+  "homepage": "https://github.com/Juris-S/CodeFramed",
+  "bugs": {
+    "url": "https://github.com/Juris-S/CodeFramed/issues"
+  },
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "codesnap",
+    "polacode",
+    "carbon",
+    "screenshot",
+    "snippet",
+    "image",
+    "png",
+    "svg",
+    "gif"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:codeframed.sidebar"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeframed.capture",
+        "title": "Capture Selection",
+        "category": "Code Framed",
+        "icon": "$(device-camera)"
+      },
+      {
+        "command": "codeframed.open",
+        "title": "Open Panel",
+        "category": "Code Framed"
+      },
+      {
+        "command": "codeframed.copy",
+        "title": "Copy Image",
+        "category": "Code Framed"
+      },
+      {
+        "command": "codeframed.save",
+        "title": "Save Image",
+        "category": "Code Framed"
+      },
+      {
+        "command": "codeframed.chooseSaveFolder",
+        "title": "Choose Save Folder",
+        "category": "Code Framed"
+      },
+      {
+        "command": "codeframed.copyMarkdown",
+        "title": "Copy Selection as Markdown Snippet",
+        "category": "Code Framed",
+        "icon": "$(markdown)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "codeframed.capture",
+          "when": "editorHasSelection",
+          "group": "9_cutcopypaste@90"
+        },
+        {
+          "command": "codeframed.copyMarkdown",
+          "when": "editorHasSelection",
+          "group": "9_cutcopypaste@91"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "codeframed.capture",
+        "key": "ctrl+alt+shift+s",
+        "mac": "cmd+alt+shift+s",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "codeframed.save",
+        "key": "ctrl+s",
+        "mac": "cmd+s",
+        "when": "activeWebviewPanelId == 'codeframed.panel'"
+      }
+    ],
+    "configuration": {
+      "title": "Code Framed",
+      "properties": {
+        "codeframed.saveFolder": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Folder the **Save** dialog opens in. Empty remembers the last folder you used."
+        },
+        "codeframed.showStatusBarButton": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the camera button in the status bar."
+        },
+        "codeframed.format": {
+          "type": "string",
+          "enum": [
+            "png",
+            "svg",
+            "gif"
+          ],
+          "enumDescriptions": [
+            "PNG image",
+            "SVG vector with real, selectable text",
+            "Animated GIF (typing or line-by-line)"
+          ],
+          "default": "png",
+          "description": "Image format for Copy and Save."
+        },
+        "codeframed.windowStyle": {
+          "type": "string",
+          "enum": [
+            "mac",
+            "windows",
+            "none"
+          ],
+          "enumDescriptions": [
+            "macOS window",
+            "Windows window",
+            "No window chrome"
+          ],
+          "default": "mac",
+          "description": "Window frame drawn around the code."
+        },
+        "codeframed.lineNumbers": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show line numbers in the image."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codeframed",
+          "title": "Code Framed",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "codeframed": [
+        {
+          "type": "webview",
+          "id": "codeframed.sidebar",
+          "name": "Code Framed",
+          "icon": "media/activity.svg",
+          "contextualTitle": "Code Framed"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "npm run build:webview && node esbuild.mjs",
+    "build:webview": "vite build",
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "package": "vsce package --no-dependencies"
+  },
+  "dependencies": {
+    "gifenc": "^1.0.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "shiki": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/vscode": "~1.90.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}

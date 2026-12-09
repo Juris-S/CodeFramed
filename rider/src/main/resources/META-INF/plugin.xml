@@ -1,0 +1,47 @@
+<idea-plugin>
+    <id>uk.paradigmshifters.codeframed</id>
+    <name>Code Framed</name>
+    <vendor url="https://paradigmshifters.uk">Paradigm Shifters</vendor>
+
+    <description><![CDATA[
+        Turn selected code into framed PNG, SVG and animated GIF images with themes, gradients,
+        window chrome, brand footers and social sizes. Free, open source (AGPL-3.0-only), fully offline.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="uk.paradigmshifters.codeframed.CodeFramedSettingsService"/>
+        <projectService serviceImplementation="uk.paradigmshifters.codeframed.CodeFramedPanelService"/>
+        <notificationGroup id="Code Framed" displayType="BALLOON"/>
+        <toolWindow
+                id="Code Framed"
+                anchor="right"
+                icon="/icons/codeframed.svg"
+                factoryClass="uk.paradigmshifters.codeframed.CodeFramedToolWindowFactory"/>
+    </extensions>
+
+    <actions>
+        <group id="CodeFramed.Group" text="Code Framed" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="CodeFramed.CaptureSelection"
+                    class="uk.paradigmshifters.codeframed.CaptureSelectionAction"
+                    text="Capture Selection"
+                    description="Frame the selected code in Code Framed">
+                <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt shift S"/>
+                <keyboard-shortcut keymap="Mac OS X 10.5+" first-keystroke="meta alt shift S"/>
+                <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            </action>
+            <action id="CodeFramed.CopyMarkdown"
+                    class="uk.paradigmshifters.codeframed.CopyMarkdownAction"
+                    text="Copy Selection as Markdown Snippet"
+                    description="Copy the selected code as a dedented Markdown code block">
+                <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            </action>
+            <action id="CodeFramed.OpenPanel"
+                    class="uk.paradigmshifters.codeframed.OpenPanelAction"
+                    text="Open Panel"
+                    description="Open the Code Framed tool window"/>
+        </group>
+    </actions>
+</idea-plugin>
